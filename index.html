@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f4">
+    <meta name="description" content="A little love-filled adventure made especially for Neha.">
+    <title>A little something for Neha ♥</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="A little something for Neha, start over">
+          <span class="wordmark-heart" aria-hidden="true">♥</span>
+          <span>a little something</span>
+        </a>
+        <div class="step-indicator" aria-live="polite">
+          <span class="step-label" id="step-label">A little hello</span>
+          <span class="step-count" id="step-count">01 / 06</span>
+        </div>
+      </header>
+
+      <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+
+      <div class="screen-wrap" id="screen-wrap" aria-live="polite">
+        <section class="screen screen-welcome is-active" data-step="0" aria-labelledby="welcome-title">
+          <div class="welcome-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A tiny adventure, made for you</p>
+            <h1 id="welcome-title">Hi, Neha<span class="title-heart">♥</span><br><span class="serif-line">this is for you.</span></h1>
+            <p class="intro-copy">A few little things I’ve been meaning to say, wrapped up in one very small app.</p>
+            <div class="response-consent">
+              <p><strong>Optional answer sharing.</strong> On Vercel, opting in emails your three quiz choices and final Yes/No to Ankit. When using the local app, answers are saved on this computer. You can continue without sharing.</p>
+              <label><input id="save-consent" type="checkbox"> I agree to share my answers with Ankit.</label>
+            </div>
+            <div class="from-line"><span class="from-rule"></span><span>with love, Ankit</span><span class="mini-heart">♥</span></div>
+            <button class="button button-primary" data-next>Open your little surprise <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="photo-cover">
+            <div class="photo-frame photo-main">
+              <img src="assets/neha-pink-saree.jpeg" alt="Neha smiling in a pink saree" fetchpriority="high">
+            </div>
+            <div class="photo-frame photo-small">
+              <img src="assets/neha-garden.jpeg" alt="Neha enjoying a sunny day outdoors">
+            </div>
+            <div class="photo-sticker sticker-sparkle" aria-hidden="true">✳</div>
+            <div class="photo-sticker sticker-note">my<br>favourite<br>person <span>♥</span></div>
+            <span class="photo-caption">little moments, big smile</span>
+          </div>
+        </section>
+
+        <section class="screen split-screen" data-step="1" aria-labelledby="quote-title" hidden>
+          <div class="section-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A thought for today</p>
+            <h2 id="quote-title">A little love note<br><span class="serif-line">for your day.</span></h2>
+            <blockquote class="quote-card">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p id="daily-quote"></p>
+              <cite>— a little thought from Ankit</cite>
+            </blockquote>
+            <p class="soft-note">No occasion needed. You deserve a little extra lovely, every day.</p>
+          </div>
+          <div class="polaroid-wrap quote-photo-wrap">
+            <figure class="polaroid">
+              <img src="assets/neha-festival.jpeg" alt="Neha at a colorful evening celebration">
+              <figcaption>you make every moment brighter ✷</figcaption>
+            </figure>
+            <span class="floating-doodle" aria-hidden="true">♡</span>
+          </div>
+        </section>
+
+        <section class="screen reasons-screen" data-step="2" aria-labelledby="reasons-title" hidden>
+          <div class="section-heading centered">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A few things I adore</p>
+            <h2 id="reasons-title">Reasons you’re <span class="serif-line">one of a kind.</span></h2>
+            <p class="section-intro">Just a small list. I have a feeling it could be a very long one.</p>
+          </div>
+          <div class="reason-grid">
+            <article class="reason-card"><span class="reason-number">01</span><span class="reason-icon" aria-hidden="true">☼</span><h3>Your smile</h3><p>It has a way of making an ordinary moment feel like the best part of the day.</p></article>
+            <article class="reason-card"><span class="reason-number">02</span><span class="reason-icon" aria-hidden="true">✿</span><h3>Your own kind of magic</h3><p>You bring a little sparkle just by being completely, wonderfully you.</p></article>
+            <article class="reason-card"><span class="reason-number">03</span><span class="reason-icon" aria-hidden="true">♡</span><h3>Your lovely heart</h3><p>The care and warmth you give the people around you mean more than you know.</p></article>
+            <article class="reason-card"><span class="reason-number">04</span><span class="reason-icon" aria-hidden="true">✧</span><h3>Simply, you</h3><p>No big reason needed. Getting to know you is already something special.</p></article>
+          </div>
+          <p class="handwritten">And these are only the first four <span aria-hidden="true">♡</span></p>
+        </section>
+
+        <section class="screen quiz-screen" data-step="3" aria-labelledby="quiz-title" hidden>
+          <div class="section-heading centered">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> No wrong answers, promise</p>
+            <h2 id="quiz-title">A tiny <span class="serif-line">us quiz.</span></h2>
+            <p class="section-intro">Pick the answer that feels most like you. I like every version.</p>
+          </div>
+          <div class="quiz-card">
+            <div class="quiz-progress"><span id="quiz-progress-label">LITTLE QUESTION 01 / 03</span><span class="quiz-hearts" aria-hidden="true">♡ ♡ ♡</span></div>
+            <h3 id="quiz-question"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite">Go with your heart. There’s no score here.</p>
+          </div>
+        </section>
+
+        <section class="screen gift-screen" data-step="4" aria-labelledby="gift-title" hidden>
+          <div class="gift-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Something small, just for you</p>
+            <h2 id="gift-title">A little <span class="serif-line">surprise.</span></h2>
+            <p class="section-intro">This one opens with a tap. Go on, it’s yours.</p>
+            <button class="gift-box" id="gift-button" aria-expanded="false" aria-controls="gift-note">
+              <span class="gift-bow" aria-hidden="true">✳</span>
+              <span class="gift-box-emoji" aria-hidden="true">🎁</span>
+              <span class="gift-tap" id="gift-tap-label">tap to unwrap</span>
+            </button>
+            <div class="gift-note" id="gift-note" hidden>
+              <span class="gift-note-label">YOUR LITTLE GIFT</span>
+              <p>One date, planned together: your pick of snacks, a playlist we both love, and nowhere else we need to be.</p>
+              <span class="gift-signoff">The date is yours to design. ♡</span>
+            </div>
+          </div>
+          <div class="gift-side-photo">
+            <div class="photo-frame gift-photo">
+              <img src="assets/neha-garden.jpeg" alt="Neha smiling in her purple and gold outfit">
+            </div>
+            <span class="gift-photo-note">a little something<br>to make you smile <span>✿</span></span>
+          </div>
+        </section>
+
+        <section class="screen proposal-screen" data-step="5" aria-labelledby="proposal-title" hidden>
+          <div class="proposal-photo">
+            <img src="assets/neha-pink-saree.jpeg" alt="Neha smiling in a pink saree">
+            <span class="proposal-photo-label">for my favourite person ♥</span>
+          </div>
+          <div class="proposal-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Okay, one last little thing</p>
+            <h2 id="proposal-title">Neha, will you<br><span class="serif-line">be mine?</span></h2>
+            <div class="letter">
+              <p>I made this little corner of the internet just to remind you how special you are to me. I’d love to make more memories, share more laughs, and keep choosing each other—if that’s what you want too.</p>
+              <p class="letter-signoff">All my love,<br><span>Ankit</span></p>
+            </div>
+            <div class="proposal-actions">
+              <button class="button button-primary yes-button" id="yes-button">Yes, I’d love to! <span aria-hidden="true">♥</span></button>
+              <button class="button button-no" id="no-button">No, thank you</button>
+            </div>
+            <div class="no-check" id="no-check" hidden>
+              <p>Are you sure? 🥺 That’s completely okay—your answer is yours, always.</p>
+              <div class="no-check-actions">
+                <button class="button button-no-confirm" id="no-confirm">I’m sure — no, thank you</button>
+                <button class="button button-keep-going" id="no-cancel">I’d like to keep going</button>
+              </div>
+            </div>
+            <div class="save-error" id="save-error" role="alert" hidden>
+              <p id="save-error-message">Your answers couldn’t be shared. Try again, or continue without sharing.</p>
+              <div class="no-check-actions">
+                <button class="button button-keep-going" id="retry-save">Try again</button>
+                <button class="button button-no-confirm" id="continue-without-saving">Continue without sharing</button>
+              </div>
+            </div>
+            <p class="gentle-note">No pressure, ever. Just wanted you to know. ♡</p>
+          </div>
+        </section>
+
+        <section class="screen ending-screen" id="yes-ending" aria-labelledby="yes-title" hidden>
+          <div class="ending-sparkle" aria-hidden="true">✦</div>
+          <div class="ending-heart" aria-hidden="true">♥</div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The happiest little plot twist</p>
+          <h2 id="yes-title">Officially my<br><span class="serif-line">favourite YES</span> <span class="yes-title-heart">♥</span></h2>
+          <div class="ending-letter">
+            <p>Neha, you just made my whole day. Thank you for saying yes and for being exactly who you are. Here’s to our next little adventure.</p>
+            <p class="letter-signoff">With all my heart,<br><span>Ankit</span></p>
+          </div>
+          <p class="ending-caption">a new little chapter starts here <span aria-hidden="true">✷</span></p>
+          <button class="button button-outline" data-restart>Relive the little adventure <span aria-hidden="true">↺</span></button>
+        </section>
+
+        <section class="screen ending-screen no-ending" id="no-ending" aria-labelledby="no-title" hidden>
+          <div class="no-ending-heart" aria-hidden="true">♡</div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Thank you for being honest</p>
+          <h2 id="no-title">Your answer is<br><span class="serif-line">always yours.</span></h2>
+          <div class="ending-letter">
+            <p>Thanks for taking a moment to read this, Neha. I respect your answer completely—no pressure, no hard feelings. I’m glad I got to share this little note with you.</p>
+            <p class="letter-signoff">Take care,<br><span>Ankit</span></p>
+          </div>
+          <button class="button button-outline" data-restart>Back to the beginning <span aria-hidden="true">↺</span></button>
+        </section>
+      </div>
+
+      <footer class="bottombar">
+        <button class="text-button" id="back-button" hidden><span aria-hidden="true">←</span> Back</button>
+        <span class="footer-note">made with a little extra love <span aria-hidden="true">♥</span></span>
+        <button class="text-button next-button" id="next-button" hidden>Next <span aria-hidden="true">→</span></button>
+      </footer>
+    </main>
+    <div class="heart-layer" id="heart-layer" aria-hidden="true"></div>
+  </body>
+</html>
