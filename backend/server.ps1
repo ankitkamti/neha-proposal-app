@@ -97,6 +97,19 @@ try {
                     continue
                 }
 
+                $reason = ""
+                if ($null -ne $submitted.reason) {
+                    if ($submitted.reason -isnot [string]) {
+                        Send-JsonResponse $context 400 @{ error = "The optional note must be text." }
+                        continue
+                    }
+                    $reason = $submitted.reason.Trim()
+                    if ($reason.Length -gt 500) {
+                        Send-JsonResponse $context 400 @{ error = "The optional note is too long." }
+                        continue
+                    }
+                }
+
                 $savedAnswers = @()
                 foreach ($answer in $answers) {
                     $questionText = [string]$answer.question
@@ -114,6 +127,7 @@ try {
                 $responses += [ordered]@{
                     receivedAt = [DateTime]::UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
                     proposalResponse = [string]$submitted.proposalResponse
+                    reason = $reason
                     quizAnswers = $savedAnswers
                 }
                 Write-SavedResponses $responses

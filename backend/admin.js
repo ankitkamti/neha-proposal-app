@@ -27,6 +27,10 @@ function renderResponses(responses) {
     const date = new Date(response.receivedAt);
     card.append(makeTextElement("p", "answer-time", Number.isNaN(date.getTime()) ? response.receivedAt : date.toLocaleString()));
     card.append(makeTextElement("p", "answer-response", `Proposal answer: ${response.proposalResponse === "yes" ? "Yes ❤️" : "No, thank you"}`));
+    const reason = typeof response.reason === "string" && response.reason.trim()
+      ? response.reason.trim()
+      : "No note shared.";
+    card.append(makeTextElement("p", "answer-reason", `Her note: ${reason}`));
 
     response.quizAnswers.forEach((answer) => {
       const item = document.createElement("div");
