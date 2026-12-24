@@ -6,12 +6,15 @@ const progressFill = document.getElementById("progress-fill");
 const backButton = document.getElementById("back-button");
 const nextButton = document.getElementById("next-button");
 const screenWrap = document.getElementById("screen-wrap");
+const responseNoteScreen = document.getElementById("response-note-screen");
+const reasonInput = document.getElementById("proposal-reason");
 const labels = ["A little hello", "A thought for today", "Reasons I adore you", "A tiny us quiz", "A little surprise", "The big question"];
 
 let currentStep = 0;
 let quizIndex = 0;
 let quizAnswers = [];
 let pendingResponse = null;
+let pendingReason = "";
 let savingResponse = false;
 
 const quizQuestions = [
@@ -42,6 +45,8 @@ const quotes = [
 
 function showStep(step) {
   document.body.classList.remove("is-celebrating");
+  responseNoteScreen.hidden = true;
+  responseNoteScreen.classList.remove("is-active");
   endingScreens.forEach((screen) => {
     screen.hidden = true;
     screen.classList.remove("is-active");
@@ -69,6 +74,8 @@ function showStep(step) {
 
 function showEnding(id) {
   document.getElementById("save-error").hidden = true;
+  responseNoteScreen.hidden = true;
+  responseNoteScreen.classList.remove("is-active");
   document.body.classList.toggle("is-celebrating", id === "yes-ending");
   screens.forEach((screen) => {
     screen.hidden = true;
@@ -146,25 +153,58 @@ function makeHearts() {
 
 function finishProposal(response) {
   document.getElementById("no-check").hidden = true;
+  pendingResponse = null;
+  pendingReason = "";
+  reasonInput.value = "";
   showEnding(response === "yes" ? "yes-ending" : "no-ending");
   if (response === "yes") makeHearts();
 }
 
-async function submitProposal(response) {
+function showReasonPrompt(response) {
+  pendingResponse = response;
+  pendingReason = "";
+  document.getElementById("save-error").hidden = true;
+  reasonInput.value = "";
+  document.getElementById("response-note-prompt").textContent = response === "yes"
+    ? "Your yes is already enough. If you feel like it, you can add a note for Ankit."
+    : "Your answer is fully respected, and no explanation is needed. If you want, you can leave a note for Ankit.";
+  document.body.classList.remove("is-celebrating");
+  screens.forEach((screen) => {
+    screen.hidden = true;
+    screen.classList.remove("is-active");
+  });
+  endingScreens.forEach((screen) => {
+    screen.hidden = true;
+    screen.classList.remove("is-active");
+  });
+  responseNoteScreen.hidden = false;
+  responseNoteScreen.classList.add("is-active");
+  stepLabel.textContent = "A little note";
+  stepCount.textContent = "♡";
+  progressFill.style.width = "100%";
+  backButton.hidden = true;
+  nextButton.hidden = true;
+  screenWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  reasonInput.focus();
+}
+
+async function submitProposal(response, reason = "") {
   if (savingResponse) return;
   pendingResponse = response;
+  pendingReason = reason.trim();
   if (!document.getElementById("save-consent").checked) {
     finishProposal(response);
     return;
   }
 
   savingResponse = true;
-  document.getElementById("yes-button").disabled = true;
-  document.getElementById("no-confirm").disabled = true;
+  document.getElementById("reason-submit").disabled = true;
+  document.getElementById("skip-reason").disabled = true;
   document.getElementById("save-error").hidden = true;
   const record = {
     consent: true,
     proposalResponse: response,
+    reason: pendingReason,
     quizAnswers: quizQuestions.map((item, index) => ({
       question: item.question,
       answer: item.answers[quizAnswers[index]]
@@ -186,8 +226,8 @@ async function submitProposal(response) {
     document.getElementById("save-error").hidden = false;
   } finally {
     savingResponse = false;
-    document.getElementById("yes-button").disabled = false;
-    document.getElementById("no-confirm").disabled = false;
+    document.getElementById("reason-submit").disabled = false;
+    document.getElementById("skip-reason").disabled = false;
   }
 }
 
@@ -222,7 +262,7 @@ document.getElementById("gift-button").addEventListener("click", (event) => {
 });
 
 document.getElementById("yes-button").addEventListener("click", () => {
-  submitProposal("yes");
+  showReasonPrompt("yes");
 });
 
 document.getElementById("no-button").addEventListener("click", () => {
@@ -232,24 +272,101 @@ document.getElementById("no-button").addEventListener("click", () => {
 });
 
 document.getElementById("no-confirm").addEventListener("click", () => {
-  submitProposal("no");
+  showReasonPrompt("no");
 });
 document.getElementById("no-cancel").addEventListener("click", () => {
   document.getElementById("no-check").hidden = true;
   document.getElementById("no-button").focus();
 });
 document.getElementById("retry-save").addEventListener("click", () => {
-  if (pendingResponse) submitProposal(pendingResponse);
+  if (pendingResponse) submitProposal(pendingResponse, pendingReason);
 });
 document.getElementById("continue-without-saving").addEventListener("click", () => {
   if (pendingResponse) finishProposal(pendingResponse);
+});
+document.getElementById("response-note-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (pendingResponse) submitProposal(pendingResponse, reasonInput.value);
+});
+document.getElementById("skip-reason").addEventListener("click", () => {
+  if (pendingResponse) submitProposal(pendingResponse);
+});
+
+const musicToggle = document.getElementById("music-toggle");
+const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 659.25, 783.99, 987.77, 783.99, 587.33, 698.46, 880, 698.46];
+let musicContext = null;
+let musicTimer = null;
+let musicPlaying = false;
+let musicTransitioning = false;
+
+function playTone(frequency, start, duration, volume, type) {
+  const oscillator = musicContext.createOscillator();
+  const envelope = musicContext.createGain();
+  oscillator.type = type;
+  oscillator.frequency.value = frequency;
+  envelope.gain.setValueAtTime(0.0001, start);
+  envelope.gain.exponentialRampToValueAtTime(volume, start + 0.07);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  oscillator.connect(envelope);
+  envelope.connect(musicContext.destination);
+  oscillator.start(start);
+  oscillator.stop(start + duration + 0.03);
+}
+
+function scheduleMelody() {
+  if (!musicPlaying) return;
+  const beat = 0.42;
+  const start = musicContext.currentTime + 0.08;
+  melody.forEach((frequency, index) => {
+    playTone(frequency, start + index * beat, beat * 0.84, 0.045, "sine");
+    if (index % 4 === 0) {
+      const bassNotes = [261.63, 196, 220, 174.61];
+      playTone(bassNotes[index / 4], start + index * beat, beat * 3.7, 0.018, "triangle");
+    }
+  });
+  musicTimer = window.setTimeout(scheduleMelody, melody.length * beat * 1000);
+}
+
+musicToggle.addEventListener("click", async () => {
+  if (musicTransitioning) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!musicContext && AudioContext) musicContext = new AudioContext();
+  if (!musicContext) {
+    musicToggle.textContent = "Music unavailable";
+    musicToggle.disabled = true;
+    return;
+  }
+
+  musicTransitioning = true;
+  try {
+    if (musicPlaying) {
+      musicPlaying = false;
+      window.clearTimeout(musicTimer);
+      await musicContext.suspend();
+    } else {
+      await musicContext.resume();
+      musicPlaying = true;
+      scheduleMelody();
+    }
+    musicToggle.setAttribute("aria-pressed", String(musicPlaying));
+    musicToggle.textContent = musicPlaying ? "♫ Pause music" : "♫ Play music";
+  } catch (error) {
+    console.error("Could not play the background melody:", error);
+    musicToggle.textContent = "Music unavailable";
+    musicToggle.disabled = true;
+  } finally {
+    musicTransitioning = false;
+  }
 });
 
 document.querySelectorAll("[data-restart]").forEach((button) => {
   button.addEventListener("click", () => {
     quizIndex = 0;
     quizAnswers = [];
+    pendingResponse = null;
+    pendingReason = "";
     document.getElementById("no-check").hidden = true;
+    document.getElementById("save-error").hidden = true;
     showStep(0);
     renderQuiz();
   });
@@ -259,6 +376,8 @@ document.querySelector(".wordmark").addEventListener("click", (event) => {
   event.preventDefault();
   quizIndex = 0;
   quizAnswers = [];
+  pendingResponse = null;
+  pendingReason = "";
   showStep(0);
   renderQuiz();
 });

@@ -34,7 +34,7 @@
             <h1 id="welcome-title">Hi, Neha<span class="title-heart">♥</span><br><span class="serif-line">this is for you.</span></h1>
             <p class="intro-copy">A few little things I’ve been meaning to say, wrapped up in one very small app.</p>
             <div class="response-consent">
-              <p><strong>Optional answer sharing.</strong> On Vercel, opting in emails your three quiz choices and final Yes/No to Ankit. When using the local app, answers are saved on this computer. You can continue without sharing.</p>
+              <p><strong>Optional answer sharing.</strong> On Vercel, opting in emails your three quiz choices, any note you choose to share, and final Yes/No to Ankit. When using the local app, answers are saved on this computer. You can continue without sharing.</p>
               <label><input id="save-consent" type="checkbox"> I agree to share my answers with Ankit.</label>
             </div>
             <div class="from-line"><span class="from-rule"></span><span>with love, Ankit</span><span class="mini-heart">♥</span></div>
@@ -149,15 +149,30 @@
                 <button class="button button-keep-going" id="no-cancel">I’d like to keep going</button>
               </div>
             </div>
+            <p class="gentle-note">No pressure, ever. Just wanted you to know. ♡</p>
+          </div>
+        </section>
+
+        <section class="screen response-note-screen" id="response-note-screen" aria-labelledby="response-note-title" hidden>
+          <form class="response-note-card" id="response-note-form">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> One little note, only if you want</p>
+            <h2 id="response-note-title">Would you like to share a little more?</h2>
+            <p class="response-note-prompt" id="response-note-prompt"></p>
+            <label class="reason-label" for="proposal-reason">Your note (optional)</label>
+            <textarea class="reason-textarea" id="proposal-reason" name="reason" maxlength="500" rows="5" placeholder="Anything you'd like to say…"></textarea>
+            <p class="response-note-disclosure">If you agreed to share answers on the welcome screen, this note will be included with your Yes/No. Otherwise, it won’t be sent or saved. You can leave it blank or skip.</p>
+            <div class="response-note-actions">
+              <button class="button button-primary" id="reason-submit" type="submit">Continue <span aria-hidden="true">→</span></button>
+              <button class="button button-no" id="skip-reason" type="button">Skip note</button>
+            </div>
             <div class="save-error" id="save-error" role="alert" hidden>
               <p id="save-error-message">Your answers couldn’t be shared. Try again, or continue without sharing.</p>
               <div class="no-check-actions">
-                <button class="button button-keep-going" id="retry-save">Try again</button>
-                <button class="button button-no-confirm" id="continue-without-saving">Continue without sharing</button>
+                <button class="button button-keep-going" id="retry-save" type="button">Try again</button>
+                <button class="button button-no-confirm" id="continue-without-saving" type="button">Continue without sharing</button>
               </div>
             </div>
-            <p class="gentle-note">No pressure, ever. Just wanted you to know. ♡</p>
-          </div>
+          </form>
         </section>
 
         <section class="screen ending-screen" id="yes-ending" aria-labelledby="yes-title" hidden>
@@ -187,7 +202,10 @@
 
       <footer class="bottombar">
         <button class="text-button" id="back-button" hidden><span aria-hidden="true">←</span> Back</button>
-        <span class="footer-note">made with a little extra love <span aria-hidden="true">♥</span></span>
+        <div class="footer-center">
+          <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">♫ Play music</button>
+          <span class="footer-note">made with a little extra love <span aria-hidden="true">♥</span></span>
+        </div>
         <button class="text-button next-button" id="next-button" hidden>Next <span aria-hidden="true">→</span></button>
       </footer>
     </main>
