@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f4">
+    <title>Saved answers · A little something</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+      body { min-height: 100vh; }
+      .admin-shell { width: min(900px, calc(100% - 38px)); margin: 0 auto; padding: 38px 0 60px; }
+      .admin-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 35px; }
+      .admin-top a { color: var(--berry-dark); font-size: 12px; text-decoration: none; }
+      .admin-card { padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); border-radius: 8px 22px 22px; background: rgba(255,255,255,.75); box-shadow: 0 14px 40px rgba(94,55,60,.06); }
+      .admin-card h1 { margin-bottom: 10px; font-size: clamp(35px, 6vw, 52px); }
+      .admin-description { color: var(--muted); font-size: 13px; line-height: 1.7; }
+      .admin-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 25px 0 17px; }
+      .admin-status { color: var(--muted); font-size: 11px; }
+      .clear-button { min-height: 36px; padding: 0 13px; border: 1px solid #eadcda; border-radius: 999px; background: white; color: #806b72; cursor: pointer; font-size: 11px; }
+      .answer-list { display: grid; gap: 14px; }
+      .answer-card { padding: 19px; border: 1px solid var(--line); border-radius: 13px; background: #fffdfb; }
+      .answer-card h2 { margin: 0 0 7px; color: var(--berry-dark); font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0; }
+      .answer-time { margin-bottom: 15px; color: var(--muted); font-size: 10px; }
+      .answer-response { margin: 0 0 14px; font-family: var(--serif); font-size: 19px; }
+      .answer-item { margin-top: 11px; }
+      .answer-question { margin: 0 0 4px; color: var(--muted); font-size: 10px; }
+      .answer-value { margin: 0; font-size: 12px; line-height: 1.6; }
+      .empty-state, .error-state { padding: 24px; border-radius: 12px; background: #fff4f0; color: #806b72; font-size: 13px; line-height: 1.7; }
+      .error-state { color: #8c3d4d; }
+      @media (max-width: 520px) { .admin-top { align-items: flex-start; flex-direction: column; } .admin-actions { align-items: flex-start; flex-direction: column; } }
+    </style>
+    <script src="/backend/admin.js" defer></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-top">
+        <a href="/">← Back to the proposal app</a>
+        <span class="wordmark"><span class="wordmark-heart" aria-hidden="true">♥</span><span>private saved answers</span></span>
+      </header>
+      <section class="admin-card" aria-labelledby="admin-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Saved with permission</p>
+        <h1 id="admin-title">Her answers<span class="serif-line">.</span></h1>
+        <p class="admin-description" id="admin-description">Only responses Neha opted in to save appear here.</p>
+        <div class="admin-actions">
+          <span class="admin-status" id="admin-status" role="status">Loading saved answers…</span>
+          <button class="clear-button" id="clear-answers" type="button" hidden>Clear saved answers</button>
+        </div>
+        <div class="answer-list" id="answer-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
