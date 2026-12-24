@@ -26,6 +26,9 @@ function parseSubmission(body) {
 function validateSubmission(body) {
   if (!body || body.consent !== true || !["yes", "no"].includes(body.proposalResponse)) return null;
   if (!Array.isArray(body.quizAnswers) || body.quizAnswers.length !== QUIZ_QUESTIONS.length) return null;
+  if (body.reason !== undefined && typeof body.reason !== "string") return null;
+  const reason = typeof body.reason === "string" ? body.reason.trim() : "";
+  if (reason.length > 500) return null;
 
   const answers = [];
   for (const [index, submitted] of body.quizAnswers.entries()) {
@@ -37,7 +40,7 @@ function validateSubmission(body) {
     ) return null;
     answers.push({ question: expected.question, answer: submitted.answer });
   }
-  return { proposalResponse: body.proposalResponse, quizAnswers: answers };
+  return { proposalResponse: body.proposalResponse, reason, quizAnswers: answers };
 }
 
 function escapeHtml(value) {
@@ -60,11 +63,15 @@ function makeEmailContent(submission) {
       `<li><strong>${index + 1}. ${escapeHtml(question)}</strong><br>${escapeHtml(answer)}</li>`
     )
     .join("");
+  const reasonText = submission.reason ? `\n\nHer note:\n${submission.reason}` : "";
+  const reasonHtml = submission.reason
+    ? `<p><strong>Her note:</strong><br>${escapeHtml(submission.reason)}</p>`
+    : "";
 
   return {
     subject: "Neha completed your little proposal app",
-    text: `Proposal answer: ${proposalAnswer}\n\nQuiz answers:\n\n${plainAnswers}`,
-    html: `<h1>Neha’s answers</h1><p><strong>Proposal answer:</strong> ${escapeHtml(proposalAnswer)}</p><h2>Quiz answers</h2><ol>${htmlAnswers}</ol>`
+    text: `Proposal answer: ${proposalAnswer}${reasonText}\n\nQuiz answers:\n\n${plainAnswers}`,
+    html: `<h1>Neha’s answers</h1><p><strong>Proposal answer:</strong> ${escapeHtml(proposalAnswer)}</p>${reasonHtml}<h2>Quiz answers</h2><ol>${htmlAnswers}</ol>`
   };
 }
 
